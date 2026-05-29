@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>責任と評価 — Responsibility as a Ticket to Freedom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400;500;600&family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0E;
+    --surface: #111116;
+    --surface-2: #18181E;
+    --border: #252530;
+    --text: #D2CEC6;
+    --text-2: #9B968D;
+    --text-dim: #55514A;
+    --accent-w: #C4956E;
+    --accent-e: #6E8FC4;
+    --accent-shared: #8B7355;
+    --sans: "Noto Sans JP", sans-serif;
+    --inter: "Inter", sans-serif;
+    --serif: "Cormorant Garamond", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 15px; scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.9; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---- Header ---- */
+  .hero { padding: clamp(60px, 15vh, 140px) 0 60px; text-align: center; }
+  .hero-eyebrow { font-family: var(--inter); font-size: 0.65rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-weight: 400; line-height: 1.7; color: var(--text); letter-spacing: 0.04em; margin-bottom: 16px; }
+  .hero-sub { font-family: var(--serif); font-size: 1.05rem; font-weight: 300; font-style: italic; color: var(--text-2); letter-spacing: 0.06em; }
+
+  /* ---- Sections ---- */
+  .sec { margin: 56px 0; }
+  .sec-label { font-family: var(--inter); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .prose { font-size: 0.88rem; color: var(--text-2); line-height: 2.0; letter-spacing: 0.02em; }
+  .prose p { margin-bottom: 1.5em; }
+  .prose em { font-style: normal; color: var(--accent-w); font-weight: 400; }
+  .prose strong { font-weight: 500; color: var(--text); }
+
+  /* ---- Concept Split ---- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 12px; overflow: hidden; margin: 32px 0; }
+  .split-cell { padding: 32px 28px; background: var(--surface); }
+  .split-header { font-family: var(--inter); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px; }
+  .split-header.west { color: var(--accent-e); }
+  .split-header.east { color: var(--accent-w); }
+  .split-word { font-size: 1.3rem; font-weight: 400; color: var(--text); margin-bottom: 6px; line-height: 1.5; }
+  .split-word-sub { font-family: var(--serif); font-size: 0.9rem; font-style: italic; color: var(--text-2); margin-bottom: 20px; }
+  .split-body { font-size: 0.82rem; color: var(--text-2); line-height: 1.85; }
+  .split-body em { font-style: normal; font-weight: 400; }
+  .split-body em.w { color: var(--accent-e); }
+  .split-body em.e { color: var(--accent-w); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+
+  /* ---- Keyword block ---- */
+  .keyword { margin: 40px 0; padding: 28px 0 28px 28px; border-left: 2px solid var(--accent-w); font-size: 1rem; font-weight: 400; line-height: 2.0; color: var(--text); letter-spacing: 0.04em; background: linear-gradient(90deg, rgba(196, 149, 110, 0.06), transparent 50%); }
+  .keyword span { display: block; font-size: 0.82rem; font-weight: 300; color: var(--text-2); margin-top: 8px; }
+
+  /* ---- Flow diagram ---- */
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 32px 0; }
+  .flow-step { display: grid; grid-template-columns: 56px 1fr; gap: 0; }
+  .flow-line { display: flex; flex-direction: column; align-items: center; }
+  .flow-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent-w); background: var(--bg); flex-shrink: 0; margin-top: 18px; }
+  .flow-connector { width: 1px; flex: 1; background: linear-gradient(to bottom, var(--accent-w), rgba(139, 115, 85, 0.2)); min-height: 20px; }
+  .flow-dot.active { background: var(--accent-w); }
+  .flow-content { padding: 12px 0 28px 0; }
+  .flow-num { font-family: var(--inter); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 4px; }
+  .flow-title { font-size: 0.92rem; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .flow-desc { font-size: 0.8rem; color: var(--text-2); line-height: 1.7; }
+
+  /* ---- Trap comparison ---- */
+  .trap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; margin: 32px 0; }
+  .trap-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+  .trap-vs { font-family: var(--serif); font-size: 0.85rem; font-style: italic; color: var(--text-dim); }
+  .trap-label { font-size: 0.7rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 10px; }
+  .trap-label.bad { color: var(--accent-w); opacity: 0.6; }
+  .trap-label.good { color: var(--accent-e); }
+  .trap-text { font-size: 0.82rem; color: var(--text-2); line-height: 1.7; }
+  .trap-text em { font-style: normal; color: var(--text); font-weight: 400; }
+  @media (max-width: 640px) { .trap { grid-template-columns: 1fr; } .trap-vs { text-align: center; } }
+
+  /* ---- Divider ---- */
+  .div-line { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 56px 0; }
+  .div-short { width: 40px; height: 1px; background: var(--accent-shared); margin: 48px 0; opacity: 0.4; }
+
+  /* ---- Footer ---- */
+  .footer { padding: 48px 0 64px; text-align: center; }
+  .footer-mark { font-family: var(--serif); font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.3em; margin-bottom: 12px; }
+  .footer-text { font-family: var(--inter); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.12em; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="hero-eyebrow">Concept note</div>
+    <h1>評価を他者に委ねる文化が、<br>成長を他者に預けている</h1>
+    <div class="hero-sub">Responsibility as a Ticket to Freedom</div>
+  </div>
+
+  <!-- ===== 1: TWO WORDS ===== -->
+  <div class="sec">
+    <div class="sec-label">I — Two words, two worlds</div>
+  </div>
+
+  <div class="split">
+    <div class="split-cell">
+      <div class="split-header west">English</div>
+      <div class="split-word">Responsibility</div>
+      <div class="split-word-sub">response + ability</div>
+      <div class="split-body">
+        「応答できる能力」。自由裁量のチケット。<br><br>
+        果たせば信頼が増え、裁量が広がる。果たせなくても<em class="w">チケットがなくなるだけ</em>。窮屈にはなるが、またチケットを取りに行ける。<br><br>
+        責任とは<em class="w">自由への入場券</em>であり、失っても再獲得できるもの。
+      </div>
+    </div>
+    <div class="split-cell">
+      <div class="split-header east">Japanese</div>
+      <div class="split-word">責任</div>
+      <div class="split-word-sub">責を任される</div>
+      <div class="split-body">
+        「責務を負わされること」。主語が自分ではない。<br><br>
+        期待や義務を背負い、果たせれば褒賞、果たせなければ<em class="e">責を負う</em>。信賞必罰。腹切の博打的文脈。<br><br>
+        責任とは<em class="e">他者から課される荷物</em>であり、降ろすには成功か罰かしかない。
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>この非対称性が、日本の職場における評価文化の深い層に刺さっている。</p>
+  </div>
+
+  <div class="div-short"></div>
+
+  <!-- ===== 2: HIGH-CONTEXT EVALUATION ===== -->
+  <div class="sec">
+    <div class="sec-label">II — Evaluation as high-context dependency</div>
+  </div>
+
+  <div class="prose">
+    <p>日本の評価構造には、ハイコンテクスト依存が根付いている。「見ていてくれるだろう」「わかってくれるだろう」「察してくれるだろう」——自分の価値を言語化せず、評価者の補完に委ねる。</p>
+    <p>ただし、これは一方が正しく一方が間違っているという話ではない。ハイコンテクストとローコンテクストはそれぞれに光と影を持つ、補完関係にある。</p>
+  </div>
+
+  <!-- Complementary structure: High-context -->
+  <div style="margin: 32px 0;">
+    <div style="font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; color: var(--accent-w); margin-bottom: 16px;">ハイコンテクスト評価</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden;">
+      <div style="background: var(--surface); padding: 24px;">
+        <div style="font-size: 0.7rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 12px;">☀ 光</div>
+        <div style="font-size: 0.82rem; color: var(--text-2); line-height: 1.85;">
+          言語化できない価値を見つけてもらう<br>
+          → 自分の存ぜぬところで称賛される<br>
+          → 自分の存ぜぬ価値や能力を発見する<br>
+          → 自己効力感が高まる<br>
+          → 信頼関係・仲間意識の醸成につながる
+        </div>
+      </div>
+      <div style="background: var(--surface); padding: 24px;">
+        <div style="font-size: 0.7rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 12px;">● 影</div>
+        <div style="font-size: 0.82rem; color: var(--text-2); line-height: 1.85;">
+          自分の価値を言語化しない<br>
+          → 評価を他者に委ねる<br>
+          → 成長の責任も他者に預ける<br>
+          → 「正当に評価されない」と不満が残る<br>
+          → でも自分からは何も提示していない
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complementary structure: Low-context -->
+  <div style="margin: 32px 0;">
+    <div style="font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; color: var(--accent-e); margin-bottom: 16px;">ローコンテクスト自己評価</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden;">
+      <div style="background: var(--surface); padding: 24px;">
+        <div style="font-size: 0.7rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 12px;">☀ 光</div>
+        <div style="font-size: 0.82rem; color: var(--text-2); line-height: 1.85;">
+          自分の価値を自分で言語化する<br>
+          → エビデンスとして提示する<br>
+          → 事実として見せる<br>
+          → 第三者の印象・影響を加味して合意する<br>
+          → 評価が「交渉」になる
+        </div>
+      </div>
+      <div style="background: var(--surface); padding: 24px;">
+        <div style="font-size: 0.7rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.1em; margin-bottom: 12px;">● 影</div>
+        <div style="font-size: 0.82rem; color: var(--text-2); line-height: 1.85;">
+          言語化や成果がすべてになる<br>
+          → 言い訳の余地がなく結果を受け入れる<br>
+          → 背景や物語が考慮されない<br>
+          → 可能性と余白が閉じる<br>
+          → 自分を守るのは自分という風土につながる
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>どちらかが正解ではない。<em>ハイコンテクストは余白を開き、ローコンテクストは構造を与える。</em>評価に必要なのは、両方を使い分けられることだ。自分の価値を言語化する力を持ちながら、同時に、言語化できない価値を見つけてもらえる関係も育てる。</p>
+    <p>ただし、今の日本の課題は明確にバランスが偏っている。ローコンテクストが足りないのではなく、<em>ハイコンテクストが強すぎる</em>。なぜなら日本語という言語構造そのものが、察する・読み取る方向に設計されているからだ。空気を読む。相手の表情から気持ちを察する。言われる前に気づく。——これはつまり「もてなし」の構造そのものだ。相手のペースに合わせること、相手を主語にすること、相手に文脈を委ねること。日本人が美徳として大切にしてきた「おもてなし」の精神が、そのままコミュニケーションの作法になっている。だからこそ「自分を主語にして、自分の言葉で自分を語る」ことは、言語と文化の重力に逆らう行為であり、意識的な訓練なしには始まらない。</p>
+  </div>
+
+  <div class="div-line"></div>
+
+  <!-- ===== 3: SELF-EVALUATION FLOW ===== -->
+  <div class="sec">
+    <div class="sec-label">III — How to evaluate yourself</div>
+  </div>
+
+  <div class="prose">
+    <p>正当な評価を構造的に作りづらい文化の中にいるからこそ、既存の日本的な評価思想——察し合い、見守り、信頼の中で価値を認め合う仕組み——を否定するのではなく、そこに自己言語化の要素を取り入れ、融合し、補完し合う必要がある。自分の市場価値を自ら確認し、自分なりに推定する。その営みを、既存の評価文化に重ねていく。手順はこうなる。</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot active"></div><div class="flow-connector"></div></div>
+      <div class="flow-content">
+        <div class="flow-num">Step 1 — できること</div>
+        <div class="flow-title">自分の能力と可能性を棚卸しする</div>
+        <div class="flow-desc">スキル、知識、経験、判断基準。「何ができる人間か」を、自分の言葉で構造化する。ここがすべての起点。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot active"></div><div class="flow-connector"></div></div>
+      <div class="flow-content">
+        <div class="flow-num">Step 2 — やれたこと</div>
+        <div class="flow-title">実際に変えた事実をエビデンス化する</div>
+        <div class="flow-desc">作ったもの、変えた業務、削減した時間、巻き込んだ人数、定着したフロー。事実だけを、事実として並べる。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot active"></div><div class="flow-connector"></div></div>
+      <div class="flow-content">
+        <div class="flow-num">Step 3 — 第三者の目</div>
+        <div class="flow-title">印象・心象・影響を加味する</div>
+        <div class="flow-desc">周囲からの信頼、現場の反応、巻き込み力、チームへの影響。数字にならないが、確かに存在するもの。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-line"><div class="flow-dot"></div></div>
+      <div class="flow-content">
+        <div class="flow-num">Outcome</div>
+        <div class="flow-title">評価は「判定」ではなく「合意」になる</div>
+        <div class="flow-desc">自分が提示し、相手が確認し、すり合わせる。評価が一方的なジャッジではなく、双方向の交渉になる。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-line"></div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <div class="footer-mark">✦</div>
+    <div class="footer-text">Concept Note — May 2026</div>
+  </div>
+
+</div>
+
+</body>
+</html>
